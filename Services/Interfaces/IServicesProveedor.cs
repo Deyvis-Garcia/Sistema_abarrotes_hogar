@@ -9,6 +9,6 @@ public interface IServicesProveedor
     List<ProveedorResponse> ListarTodosProveedor();
     List<ProveedorResponse> ListarTodosProveedorEliminados();
     Task<ProveedorResponse> ActualizarProveedor(int id,ProveedorRequest proveedorRequest);
-    bool EliminarProvedorPorId(int id);
+    bool EliminarProveedorPorId(int id);
     ProveedorResponse RecuperarProveedorPorId(int id);
 }

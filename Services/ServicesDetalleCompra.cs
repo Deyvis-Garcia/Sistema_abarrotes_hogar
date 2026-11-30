@@ -26,49 +26,25 @@ public class ServicesDetalleCompra : IServicesDetalleCompra
             Subtotal = calcularSubtotal
         };
         _repositoryDetalleCompra.CrearDetalleCompra(nuevoDetalleCompra);
-        DetalleCompraResponse detalleCompraResponse = new DetalleCompraResponse
-        {
-            Id_compra = nuevoDetalleCompra.Id_compra,
-            Id_producto = nuevoDetalleCompra.Id_producto,
-            Cantidad = nuevoDetalleCompra.Cantidad,
-            Precio_unitario = nuevoDetalleCompra.Precio_unitario,
-            Subtotal = nuevoDetalleCompra.Subtotal
-        };
-        return detalleCompraResponse;
+        return Mapear(nuevoDetalleCompra);
 
     }
     public DetalleCompraResponse? BuscarDetalleCompraPorId(int id)
     {
-        DetalleCompras? detalleCompras = _repositoryDetalleCompra.BusacarDetalleCompraPorId(id);
+        DetalleCompras? detalleCompras = _repositoryDetalleCompra.BuscarDetalleCompraPorId(id);
         if(detalleCompras == null){throw new RecursoNoEncontradoException($"No se encontro el detalle de la compra con el ID: {id}");};
-        return new DetalleCompraResponse
-        {
-            Id_detalle_compra = detalleCompras.Id_detalle_compra,
-            Id_compra = detalleCompras.Id_compra,
-            Id_producto = detalleCompras.Id_producto,
-            Cantidad = detalleCompras.Cantidad,
-            Precio_unitario = detalleCompras.Precio_unitario,
-            Subtotal = detalleCompras.Subtotal
-        };
+        return Mapear(detalleCompras);
     }
     public List<DetalleCompraResponse> ListarDetalleCompra()
     {
         List<DetalleCompras> detalleCompras = _repositoryDetalleCompra.ListarTodosDetalleCompra();
-        return detalleCompras.Select( d => new DetalleCompraResponse
-        {
-            Id_detalle_compra = d.Id_detalle_compra,
-            Id_compra = d.Id_compra,
-            Id_producto = d.Id_producto,
-            Cantidad = d.Cantidad,
-            Precio_unitario = d.Precio_unitario,
-            Subtotal = d.Subtotal
-        }).ToList();
+        return detalleCompras.Select(Mapear).ToList();
     }
     public async Task<DetalleCompraResponse> ActualizarDetalleCompraAsync(int id,DetalleCompraRequest detalleRequest)
     {
         decimal nuevoSubtotal = detalleRequest.Cantidad * detalleRequest.Precio_unitario;
 
-        DetalleCompras? detalleComprasExistente = _repositoryDetalleCompra.BusacarDetalleCompraPorId(id);
+        DetalleCompras? detalleComprasExistente = _repositoryDetalleCompra.BuscarDetalleCompraPorId(id);
         if (detalleComprasExistente == null){throw new RecursoNoEncontradoException($"No se encontro el detalle de la compra con el ID: {id}");};
 
         detalleComprasExistente.Id_compra = detalleRequest.Id_compra;
@@ -78,20 +54,22 @@ public class ServicesDetalleCompra : IServicesDetalleCompra
         detalleComprasExistente.Subtotal = nuevoSubtotal;
 
         await _repositoryDetalleCompra.ActualizarDetalleComprasAsync(detalleComprasExistente);
-        return new DetalleCompraResponse
-        {
-            Id_detalle_compra = detalleComprasExistente.Id_detalle_compra,
-            Id_compra = detalleComprasExistente.Id_compra,
-            Id_producto = detalleComprasExistente.Id_producto,
-            Cantidad = detalleComprasExistente.Cantidad,
-            Precio_unitario = detalleComprasExistente.Precio_unitario,
-            Subtotal = detalleComprasExistente.Subtotal 
-        };
+        return Mapear(detalleComprasExistente);
     }
-    public bool EliminarDetalleComopraPorId(int id)
+    public bool EliminarDetalleCompraPorId(int id)
     {
-        DetalleCompras? detalleComprasExistente = _repositoryDetalleCompra.BusacarDetalleCompraPorId(id);
+        DetalleCompras? detalleComprasExistente = _repositoryDetalleCompra.BuscarDetalleCompraPorId(id);
         if (detalleComprasExistente == null){throw new RecursoNoEncontradoException($"No se encontro el detalle de la compra con el ID: {id}");};
         return _repositoryDetalleCompra.EliminarDetalleComprasPorId(id);
     }
+
+    private static DetalleCompraResponse Mapear(DetalleCompras detalle) => new()
+    {
+        Id_detalle_compra = detalle.Id_detalle_compra,
+        Id_compra = detalle.Id_compra,
+        Id_producto = detalle.Id_producto,
+        Cantidad = detalle.Cantidad,
+        Precio_unitario = detalle.Precio_unitario,
+        Subtotal = detalle.Subtotal
+    };
 }

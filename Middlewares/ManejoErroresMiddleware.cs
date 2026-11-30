@@ -1,5 +1,7 @@
 using AbarrotesHogar.Dtos;
 using AbarrotesHogar.Excepciones;
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 
 namespace AbarrotesHogar.Middlewares;
 
@@ -41,6 +43,12 @@ public class ManejoErroresMiddleware(RequestDelegate siguiente, ILogger<ManejoEr
         {
             status = 401;
             mensaje = ex.Message;
+        }
+        else if (ex is DbUpdateException or SqlException)
+        {
+            status = 500;
+            mensaje = "No se pudo completar la operación en la base de datos. Intente nuevamente.";
+            logger.LogError(ex, "Error de base de datos");
         }
         else
         {

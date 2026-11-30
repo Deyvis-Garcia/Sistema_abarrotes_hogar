@@ -6,4 +6,5 @@ public class Ventas
     public DateTime Fecha_venta{get;set;}
     public decimal Total{get;set;}
     public string? Observaciones{get;set;}
+    public ICollection<DetalleVenta> DetallesVenta { get; set; } = new List<DetalleVenta>();
 }

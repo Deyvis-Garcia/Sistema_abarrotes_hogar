@@ -29,35 +29,35 @@ public class ProveedorController : ControllerBase
         return Ok(proveedorId);
     }
     [HttpGet("eliminados")]
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Policy = "Administrador")]
     public ActionResult<List<ProveedorResponse>> ListarTodosProveedorEliminados()
     {
-        var provedoresEliminados = _servicesProveedor.ListarTodosProveedorEliminados();
-        return Ok(provedoresEliminados);
+        var proveedoresEliminados = _servicesProveedor.ListarTodosProveedorEliminados();
+        return Ok(proveedoresEliminados);
     }
     [HttpPost]
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Policy = "Administrador")]
     public ActionResult<ProveedorResponse> CrearProveedor([FromBody]ProveedorRequest proveedorRequest)
     {
         var nuevoProveedor = _servicesProveedor.CrearProveedor(proveedorRequest);
         return CreatedAtAction(nameof(BuscarProveedorPorId), new {id = nuevoProveedor.Id_proveedor},nuevoProveedor);
     }
     [HttpPut("{id}")]
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Policy = "Administrador")]
     public async Task<ActionResult<ProveedorResponse>> ActualizarProveedor(int id,[FromBody] ProveedorRequest proveedorRequest)
     {
         var proveedorActualizado = await _servicesProveedor.ActualizarProveedor(id,proveedorRequest);
         return Ok(proveedorActualizado);
     }
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Administrador")]
-    public IActionResult EliminarProvedorPorId(int id)
+    [Authorize(Policy = "Administrador")]
+    public IActionResult EliminarProveedorPorId(int id)
     {
-        _servicesProveedor.EliminarProvedorPorId(id);
+        _servicesProveedor.EliminarProveedorPorId(id);
         return NoContent();
     }
     [HttpPatch("{id}/recuperar")]
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Policy = "Administrador")]
     public ActionResult<ProveedorResponse> RecuperarProveedor(int id)
     {
         ProveedorResponse proveedor = _servicesProveedor.RecuperarProveedorPorId(id);

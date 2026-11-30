@@ -30,19 +30,21 @@ public class ComprasController : ControllerBase
         return  Ok(compra);
     }
     [HttpPost]
+    [Authorize(Policy = "Administrador")]
     public ActionResult<ComprasResponse> CrearCompra([FromBody] ComprasRequest comprasRequest)
     {
         var nuevaCompra = _ServicesCompras.CrearCompra(comprasRequest);
         return CreatedAtAction(nameof(BuscarCompraPorId),new {id = nuevaCompra.Id_compra},nuevaCompra);
     }
     [HttpPut("{id}")]
+    [Authorize(Policy = "Administrador")]
     public async Task<ActionResult<ComprasResponse>> ActualizarComprasAsync(int id,[FromBody] ComprasRequest comprasRequest)
     {
         var compraActualizada = await _ServicesCompras.ActualizarComprasAsync(id,comprasRequest);
         return Ok(compraActualizada);
     }
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Policy = "Administrador")]
     public IActionResult EliminarCompraPorId(int id)
     {
         _ServicesCompras.EliminarCompraPorId(id);

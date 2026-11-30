@@ -28,20 +28,22 @@ public class DetalleVentaController : ControllerBase
         return Ok(detalleVenta);
     }
     [HttpPost]
+    [Authorize(Policy = "AdministradorOVendedor")]
     public ActionResult<DetalleVentaResponse> CrearDetalleVenta([FromBody] DetalleVentaRequest detalleVentaRequest)
     {
         var nuevaDetalleVenta = _servicesDetalleVenta.CrearDetalleVenta(detalleVentaRequest);
         return CreatedAtAction(nameof(BuscarDetalleVentaPorId),new{id = nuevaDetalleVenta.Id_detalle_venta},nuevaDetalleVenta);
     }
     [HttpPut("{id}")]
+    [Authorize(Policy = "AdministradorOVendedor")]
     public async Task<ActionResult<DetalleVentaResponse>> ActualizarDetalleVentaAsync(int id, [FromBody] DetalleVentaRequest detalleVentaRequest)
     {
         var detalleVentaActualizada = await _servicesDetalleVenta.ActualizarDetalleVentaAsync(id,detalleVentaRequest);
         return Ok(detalleVentaActualizada);
     }
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Administrador")]
-    public IActionResult EliminarDetalleCompraPorId(int id)
+    [Authorize(Policy = "Administrador")]
+    public IActionResult EliminarDetalleVentaPorId(int id)
     {
         _servicesDetalleVenta.EliminarDetalleVentaPorId(id);
         return NoContent();

@@ -15,7 +15,7 @@ El proyecto separa responsabilidades por capas:
 - `Middlewares`: manejo centralizado de excepciones.
 - `Excepciones`: excepciones de dominio como `RecursoNoEncontradoException` y `ConflictoException`.
 
-La autenticación usa JWT. `POST /api/Auth/login` es público; las demás rutas requieren un token salvo que se indique lo contrario en el catálogo. Algunas operaciones administrativas requieren el rol `Administrador`.
+La autenticación usa JWT. `POST /api/Auth/login` es público; las demás rutas requieren un token salvo que se indique lo contrario en el catálogo. Las políticas `Administrador` y `AdministradorOVendedor` separan las operaciones administrativas de las operaciones de venta.
 
 ## Configuración y ejecución local
 
@@ -97,19 +97,19 @@ Todas las rutas requieren autenticación. Las operaciones marcadas como **Admini
 
 ### Ventas
 
-Todas las rutas requieren autenticación. La eliminación requiere el rol `Administrador`.
+Todas las rutas requieren autenticación. Crear y actualizar ventas permite `Administrador` y `Vendedor`; eliminar requiere `Administrador`.
 
 | Método | Ruta | Entrada | Acceso y comportamiento |
 |---|---|---|---|
 | GET | `/api/Ventas` | Query: `pagina` (por defecto 1), `tamano` (por defecto 10) | Devuelve `ResultadoPaginado<VentasResponse>`. |
 | GET | `/api/Ventas/{id}` | Ruta: `id` | Obtiene una venta. |
-| POST | `/api/Ventas` | `VentasRequest` en JSON | Crea una venta. |
-| PUT | `/api/Ventas/{id}` | Ruta: `id`; `VentasRequest` en JSON | Actualiza una venta. |
+| POST | `/api/Ventas` | `VentasRequest` en JSON | **Administrador o Vendedor**. Crea una venta. |
+| PUT | `/api/Ventas/{id}` | Ruta: `id`; `VentasRequest` en JSON | **Administrador o Vendedor**. Actualiza una venta. |
 | DELETE | `/api/Ventas/{id}` | Ruta: `id` | **Administrador**. Elimina una venta. |
 
 ### Compras
 
-Todas las rutas requieren autenticación. La eliminación requiere el rol `Administrador`.
+Todas las rutas requieren autenticación. Las operaciones de escritura y eliminación requieren el rol `Administrador`.
 
 | Método | Ruta | Entrada | Acceso y comportamiento |
 |---|---|---|---|
@@ -121,27 +121,29 @@ Todas las rutas requieren autenticación. La eliminación requiere el rol `Admin
 
 ### Detalles de compra
 
-Todas las rutas requieren autenticación. La eliminación requiere el rol `Administrador`.
+Todas las rutas requieren autenticación. Las operaciones de escritura y eliminación requieren el rol `Administrador`.
 
 | Método | Ruta | Entrada | Acceso y comportamiento |
 |---|---|---|---|
 | GET | `/api/DetalleCompra` | — | Lista detalles de compra. |
 | GET | `/api/DetalleCompra/{id}` | Ruta: `id` | Obtiene un detalle. |
-| POST | `/api/DetalleCompra` | `DetalleCompraRequest` en JSON | Crea un detalle; el servicio calcula el subtotal usando cantidad y precio unitario. |
-| PUT | `/api/DetalleCompra/{id}` | Ruta: `id`; `DetalleCompraRequest` en JSON | Actualiza un detalle y calcula el subtotal. |
+| POST | `/api/DetalleCompra` | `DetalleCompraRequest` en JSON | **Administrador**. Crea un detalle; el servicio calcula el subtotal usando cantidad y precio unitario. |
+| PUT | `/api/DetalleCompra/{id}` | Ruta: `id`; `DetalleCompraRequest` en JSON | **Administrador**. Actualiza un detalle y calcula el subtotal. |
 | DELETE | `/api/DetalleCompra/{id}` | Ruta: `id` | **Administrador**. Elimina un detalle. |
 
 ### Detalles de venta
 
-Todas las rutas requieren autenticación. La eliminación requiere el rol `Administrador`.
+Todas las rutas requieren autenticación. Crear y actualizar detalles permite `Administrador` y `Vendedor`; eliminar requiere `Administrador`.
 
 | Método | Ruta | Entrada | Acceso y comportamiento |
 |---|---|---|---|
 | GET | `/api/DetalleVenta` | — | Lista detalles de venta. |
 | GET | `/api/DetalleVenta/{id}` | Ruta: `id` | Obtiene un detalle. |
-| POST | `/api/DetalleVenta` | `DetalleVentaRequest` en JSON | Crea un detalle; el servicio calcula el subtotal usando cantidad y precio unitario. |
-| PUT | `/api/DetalleVenta/{id}` | Ruta: `id`; `DetalleVentaRequest` en JSON | Actualiza un detalle y calcula el subtotal. |
+| POST | `/api/DetalleVenta` | `DetalleVentaRequest` en JSON | **Administrador o Vendedor**. Crea un detalle, calcula el subtotal y descuenta stock. |
+| PUT | `/api/DetalleVenta/{id}` | Ruta: `id`; `DetalleVentaRequest` en JSON | **Administrador o Vendedor**. Actualiza el detalle, subtotal y stock. |
 | DELETE | `/api/DetalleVenta/{id}` | Ruta: `id` | **Administrador**. Elimina un detalle. |
+
+Las operaciones de detalle y la eliminación de una venta ajustan existencias y total dentro de una transacción.
 
 ### Lotes de inventario
 
@@ -219,6 +221,7 @@ Los repositorios cuentan los registros y obtienen la página ordenada por ID con
 | `ConflictoException` | 409 |
 | `ArgumentException` | 400 |
 | `UnauthorizedAccessException` | 401 |
+| `DbUpdateException` o `SqlException` | 500 con mensaje controlado |
 | Cualquier otra excepción | 500 |
 
 El JSON de `ErrorResponse` contiene `status`, `mensaje` y `fecha` (el serializador web los representa normalmente como `status`, `mensaje` y `fecha`). Los errores 500 usan un mensaje genérico y se registran en el log. La autenticación JWT también devuelve JSON para 401 y 403; la falta de autenticación o un token inválido genera 401, y un rol insuficiente genera 403. Las respuestas automáticas de validación de `[ApiController]` pueden tener el formato de errores de validación de ASP.NET Core en lugar de `ErrorResponse`.

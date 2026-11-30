@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using AbarrotesHogar.Models;
 
 namespace AbarrotesHogar.Data.Configurations;
-public class VentasConfiration : IEntityTypeConfiguration<Ventas>
+public class VentasConfiguration : IEntityTypeConfiguration<Ventas>
 {
     public void Configure(EntityTypeBuilder<Ventas> builder)
     {

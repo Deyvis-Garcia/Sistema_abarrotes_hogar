@@ -20,11 +20,11 @@ public class RepositoryProveedores : IRepositoryProveedores
     {
         return _context.Proveedores.Find(id);
     }
-    public List<Proveedores> ListarTodosProvedores()
+    public List<Proveedores> ListarTodosProveedores()
     {
         return _context.Proveedores.ToList();
     }
-    public List<Proveedores> ListarTodosProvedoresEliminados()
+    public List<Proveedores> ListarTodosProveedoresEliminados()
     {
         return _context.Proveedores.IgnoreQueryFilters().Where(p => !p.Estado).ToList();
     }
@@ -34,7 +34,7 @@ public class RepositoryProveedores : IRepositoryProveedores
         await _context.SaveChangesAsync();
         return proveedores;
     }
-    public bool EliminarProveedorePorId(int id)
+    public bool EliminarProveedorPorId(int id)
     {
         Proveedores? proveedores = BuscarProveedorPorId(id);
         if(proveedores == null)

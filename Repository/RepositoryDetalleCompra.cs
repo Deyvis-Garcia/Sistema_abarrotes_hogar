@@ -15,7 +15,7 @@ public class RepositoryDetalleCompra : IRepositoryDetalleCompra
         _context.DetalleCompras.Add(detalleCompras);
         _context.SaveChanges();
     }
-    public DetalleCompras? BusacarDetalleCompraPorId(int id)
+    public DetalleCompras? BuscarDetalleCompraPorId(int id)
     {
         return _context.DetalleCompras.Find(id);
     }
@@ -31,7 +31,7 @@ public class RepositoryDetalleCompra : IRepositoryDetalleCompra
     }
     public bool EliminarDetalleComprasPorId(int id)
     {
-        DetalleCompras? detalleCompras = BusacarDetalleCompraPorId(id);
+        DetalleCompras? detalleCompras = BuscarDetalleCompraPorId(id);
         if(detalleCompras == null)
         {
             return false;

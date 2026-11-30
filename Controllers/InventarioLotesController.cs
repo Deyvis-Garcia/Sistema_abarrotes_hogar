@@ -29,21 +29,21 @@ public class InventarioLotesController : ControllerBase
         return Ok(inventarioLotesId);
     }
     [HttpPost]
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Policy = "Administrador")]
     public ActionResult<InventarioLotesResponse> CrearInventarioLotes([FromBody]InventarioLotesRequest inventarioLotesRequest)
     {
         var nuevoInventarioLotes = _servicesInventarioLotes.CrearInventarioLotes(inventarioLotesRequest);
         return CreatedAtAction(nameof(BuscarInventarioLotesPorId),new{id = nuevoInventarioLotes.Id_lote},nuevoInventarioLotes);
     }
     [HttpPut("{id}")]
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Policy = "Administrador")]
     public async Task<ActionResult<InventarioLotesResponse>> ActualizarInventarioLotesAsync(int id,[FromBody] InventarioLotesRequest inventarioLotesRequest)
     {
         var inventarioLotesActualizada = await _servicesInventarioLotes.ActualizarInventarioLotesAsync(id,inventarioLotesRequest);
         return Ok(inventarioLotesActualizada);
     }
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Policy = "Administrador")]
     public IActionResult EliminarInventarioLotes(int id)
     {
         _servicesInventarioLotes.EliminarInventarioLotes(id);

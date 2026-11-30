@@ -31,19 +31,21 @@ public class VentasController : ControllerBase
         return Ok(ventasId);
     }
     [HttpPost]
+    [Authorize(Policy = "AdministradorOVendedor")]
     public ActionResult<VentasResponse> CrearVenta([FromBody] VentasRequest ventasRequest)
     {
         var nuevaVenta = _servicesVentas.CrearVenta(ventasRequest);
         return CreatedAtAction(nameof(BuscarVentaPorId),new {id = nuevaVenta.Id_venta},nuevaVenta);
     }
     [HttpPut("{id}")]
+    [Authorize(Policy = "AdministradorOVendedor")]
     public async Task<ActionResult<VentasResponse>> ActualizarVentas(int id,[FromBody]VentasRequest ventasRequest)
     {
         var ventaActualizada = await _servicesVentas.ActualizarVentas(id,ventasRequest);
         return Ok(ventaActualizada);
     }
     [HttpDelete("{id}")]
-    [Authorize(Roles = "Administrador")]
+    [Authorize(Policy = "Administrador")]
     public IActionResult EliminarVentasPorId(int id)
     {
         _servicesVentas.EliminarVentasPorId(id);

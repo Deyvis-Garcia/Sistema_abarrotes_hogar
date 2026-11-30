@@ -25,62 +25,25 @@ public class ServicesProducto : IServicesProducto
             Estado = true
         };
         _repositoryProductos.CrearProductos(nuevoProducto);
-        ProductoResponse productoResponse = new ProductoResponse
-        {
-            Id_producto = nuevoProducto.Id_producto,
-            Nombre = nuevoProducto.Nombre,
-            Descripcion = nuevoProducto.Descripcion,
-            precio_venta = nuevoProducto.precio_venta,
-            stock_actual = nuevoProducto.stock_actual,
-            stock_minimo = nuevoProducto.stock_minimo,
-            Estado = nuevoProducto.Estado
-        };
-        return productoResponse;
+        return Mapear(nuevoProducto);
     }
     public ProductoResponse? BuscarProductoPorId(int id)
     {
         Productos? productosExistente = _repositoryProductos.BuscarProductoPorId(id);
         if (productosExistente == null){throw new RecursoNoEncontradoException($"No se encontro el producto con el ID: {id}");};
-        return new ProductoResponse
-        {
-            Id_producto = productosExistente.Id_producto,
-            Nombre = productosExistente.Nombre,
-            Descripcion = productosExistente.Descripcion,
-            precio_venta = productosExistente.precio_venta,
-            stock_actual = productosExistente.stock_actual,
-            stock_minimo = productosExistente.stock_minimo,
-            Estado = productosExistente.Estado
-        };
+        return Mapear(productosExistente);
     }
     public async Task<ResultadoPaginado<ProductoResponse>> ListarTodosProducto(int pagina, int tamano)
     {
         var (productos, total) = await _repositoryProductos.ListarTodosProductosAsync(pagina, tamano);
-        List<ProductoResponse> datos = productos.Select(p => new ProductoResponse
-        {
-            Id_producto = p.Id_producto,
-            Nombre = p.Nombre,
-            Descripcion = p.Descripcion,
-            precio_venta = p.precio_venta,
-            stock_actual = p.stock_actual,
-            stock_minimo = p.stock_minimo,
-            Estado = p.Estado
-        }).ToList();
+        List<ProductoResponse> datos = productos.Select(Mapear).ToList();
 
         return new ResultadoPaginado<ProductoResponse>(datos, total, pagina, tamano);
     }
     public List<ProductoResponse> ListarTodosProductoEliminados()
     {
         List<Productos> productosEliminados = _repositoryProductos.ListarTodosProductosEliminados();
-        return productosEliminados.Select(p => new ProductoResponse
-        {
-            Id_producto = p.Id_producto,
-            Nombre = p.Nombre,
-            Descripcion = p.Descripcion,
-            precio_venta = p.precio_venta,
-            stock_actual = p.stock_actual,
-            stock_minimo = p.stock_minimo,
-            Estado = p.Estado
-        }).ToList();
+        return productosEliminados.Select(Mapear).ToList();
     }
     public async Task<ProductoResponse> ActualizarProducto(int id,ProductoRequest productoRequest)
     {
@@ -93,16 +56,7 @@ public class ServicesProducto : IServicesProducto
         productosExistente.stock_minimo = productoRequest.stock_minimo;
         productosExistente.Estado = productoRequest.Estado;
         await _repositoryProductos.ActualizarProductosAsync(productosExistente);
-        return new ProductoResponse
-        {
-            Id_producto = productosExistente.Id_producto,
-            Nombre = productosExistente.Nombre,
-            Descripcion = productosExistente.Descripcion,
-            precio_venta = productosExistente.precio_venta,
-            stock_actual = productosExistente.stock_actual,
-            stock_minimo = productosExistente.stock_minimo,
-            Estado = productosExistente.Estado
-        };
+        return Mapear(productosExistente);
     }
     public bool EliminarProductoPorId(int id)
     {
@@ -118,15 +72,17 @@ public class ServicesProducto : IServicesProducto
         }
 
         Productos productoRecuperado = _repositoryProductos.BuscarProductoPorId(id)!;
-        return new ProductoResponse
-        {
-            Id_producto = productoRecuperado.Id_producto,
-            Nombre = productoRecuperado.Nombre,
-            Descripcion = productoRecuperado.Descripcion,
-            precio_venta = productoRecuperado.precio_venta,
-            stock_actual = productoRecuperado.stock_actual,
-            stock_minimo = productoRecuperado.stock_minimo,
-            Estado = productoRecuperado.Estado
-        };
+        return Mapear(productoRecuperado);
     }
+
+    private static ProductoResponse Mapear(Productos producto) => new()
+    {
+        Id_producto = producto.Id_producto,
+        Nombre = producto.Nombre,
+        Descripcion = producto.Descripcion,
+        precio_venta = producto.precio_venta,
+        stock_actual = producto.stock_actual,
+        stock_minimo = producto.stock_minimo,
+        Estado = producto.Estado
+    };
 }

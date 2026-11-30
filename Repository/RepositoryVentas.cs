@@ -18,7 +18,7 @@ public class RepositoryVentas : IRepositoryVentas
     }
     public Ventas? BuscarVentasPorId(int id)
     {
-       return _context.Ventas.Find(id);
+       return _context.Ventas.Include(v => v.DetallesVenta).ThenInclude(d => d.Producto).IgnoreQueryFilters().FirstOrDefault(v => v.Id_venta == id);
     }
     public async Task<(List<Ventas> Datos, int Total)> ListarTodosVentasAsync(int pagina, int tamano)
     {
@@ -29,7 +29,6 @@ public class RepositoryVentas : IRepositoryVentas
     }
     public async Task<Ventas> ActualizarVentasAsync(Ventas ventas)
     {
-        _context.Ventas.Update(ventas);
         await _context.SaveChangesAsync();
         return ventas;
     }

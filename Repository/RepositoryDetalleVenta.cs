@@ -1,6 +1,7 @@
 using AbarrotesHogar.Data;
 using AbarrotesHogar.Models;
 using AbarrotesHogar.Repository.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace AbarrotesHogar.Repository;
 public class RepositoryDetalleVenta : IRepositoryDetalleVenta
@@ -17,15 +18,14 @@ public class RepositoryDetalleVenta : IRepositoryDetalleVenta
     }
     public DetalleVenta? BuscarDetalleVentaPorId(int id)
     {
-        return _context.DetalleVentas.Find(id);
+        return _context.DetalleVentas.Include(d => d.Venta).ThenInclude(v => v!.DetallesVenta).Include(d => d.Producto).IgnoreQueryFilters().FirstOrDefault(d => d.Id_detalle_venta == id);
     }
     public List<DetalleVenta> ListarTodosDetalleVenta()
     {
-        return _context.DetalleVentas.ToList();
+        return _context.DetalleVentas.Include(d => d.Producto).ToList();
     }
     public async Task<DetalleVenta> ActualizarDetalleVentaAsync(DetalleVenta detalleVenta)
     {
-        _context.DetalleVentas.Update(detalleVenta);
         await _context.SaveChangesAsync();
         return detalleVenta;
     }

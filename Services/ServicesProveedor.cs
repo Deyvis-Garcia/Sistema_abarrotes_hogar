@@ -25,60 +25,23 @@ public class ServicesProveedor : IServicesProveedor
             Estado = true
         };
         _repositoryProveedores.CrearProveedor(nuevoProveedor);
-        ProveedorResponse proveedorResponse = new ProveedorResponse
-        {
-            Id_proveedor = nuevoProveedor.Id_proveedor,
-            Nombre = nuevoProveedor.Nombre,
-            Ruc = nuevoProveedor.Ruc,
-            Telefono = nuevoProveedor.Telefono,
-            Direccion = nuevoProveedor.Direccion,
-            Correo = nuevoProveedor.Correo,
-            Estado = nuevoProveedor.Estado
-        };
-        return proveedorResponse;
+        return Mapear(nuevoProveedor);
     }
     public ProveedorResponse? BuscarProveedorPorId(int id)
     {
         Proveedores? proveedorExistente = _repositoryProveedores.BuscarProveedorPorId(id);
         if(proveedorExistente == null){throw new RecursoNoEncontradoException($"No se encontro el proveedor con el ID: {id}");};
-        return new ProveedorResponse
-        {
-            Id_proveedor = proveedorExistente.Id_proveedor,
-            Nombre = proveedorExistente.Nombre,
-            Ruc = proveedorExistente.Ruc,
-            Telefono = proveedorExistente.Telefono,
-            Direccion = proveedorExistente.Direccion,
-            Correo = proveedorExistente.Correo,
-            Estado = proveedorExistente.Estado
-        };
+        return Mapear(proveedorExistente);
     }
     public List<ProveedorResponse> ListarTodosProveedor()
     {
-        List<Proveedores> proveedores = _repositoryProveedores.ListarTodosProvedores();
-        return proveedores.Select(p => new ProveedorResponse
-        {
-            Id_proveedor = p.Id_proveedor,
-            Nombre = p.Nombre,
-            Ruc = p.Ruc,
-            Telefono = p.Telefono,
-            Direccion = p.Direccion,
-            Correo = p.Correo,
-            Estado = p.Estado
-        }).ToList();
+        List<Proveedores> proveedores = _repositoryProveedores.ListarTodosProveedores();
+        return proveedores.Select(Mapear).ToList();
     }
     public List<ProveedorResponse> ListarTodosProveedorEliminados()
     {
-        List<Proveedores> proveedoresEliminados = _repositoryProveedores.ListarTodosProvedoresEliminados();
-        return proveedoresEliminados.Select(p => new ProveedorResponse
-        {
-            Id_proveedor = p.Id_proveedor,
-            Nombre = p.Nombre,
-            Ruc = p.Ruc,
-            Telefono = p.Telefono,
-            Direccion = p.Direccion,
-            Correo = p.Correo,
-            Estado = p.Estado
-        }).ToList();
+        List<Proveedores> proveedoresEliminados = _repositoryProveedores.ListarTodosProveedoresEliminados();
+        return proveedoresEliminados.Select(Mapear).ToList();
     }
     public async Task<ProveedorResponse> ActualizarProveedor(int id,ProveedorRequest proveedorRequest)
     {
@@ -91,22 +54,13 @@ public class ServicesProveedor : IServicesProveedor
         proveedorExistente.Correo = proveedorRequest.Correo;
         proveedorExistente.Estado = proveedorRequest.Estado;
         await _repositoryProveedores.ActualizarProveedoresAsync(proveedorExistente);
-        return new ProveedorResponse
-        {
-            Id_proveedor = proveedorExistente.Id_proveedor,
-            Nombre = proveedorExistente.Nombre,
-            Ruc = proveedorExistente.Ruc,
-            Telefono = proveedorExistente.Telefono,
-            Direccion = proveedorExistente.Direccion,
-            Correo = proveedorExistente.Correo,
-            Estado = proveedorExistente.Estado
-        };
+        return Mapear(proveedorExistente);
     }
-    public bool EliminarProvedorPorId(int id)
+    public bool EliminarProveedorPorId(int id)
     {
         Proveedores? proveedorExistente = _repositoryProveedores.BuscarProveedorPorId(id);
         if(proveedorExistente == null){throw new RecursoNoEncontradoException($"No se encontro el proveedor con el ID: {id}");};
-        return _repositoryProveedores.EliminarProveedorePorId(id);
+        return _repositoryProveedores.EliminarProveedorPorId(id);
     }
     public ProveedorResponse RecuperarProveedorPorId(int id)
     {
@@ -116,15 +70,17 @@ public class ServicesProveedor : IServicesProveedor
         }
 
         Proveedores proveedorRecuperado = _repositoryProveedores.BuscarProveedorPorId(id)!;
-        return new ProveedorResponse
-        {
-            Id_proveedor = proveedorRecuperado.Id_proveedor,
-            Nombre = proveedorRecuperado.Nombre,
-            Ruc = proveedorRecuperado.Ruc,
-            Telefono = proveedorRecuperado.Telefono,
-            Direccion = proveedorRecuperado.Direccion,
-            Correo = proveedorRecuperado.Correo,
-            Estado = proveedorRecuperado.Estado
-        };
+        return Mapear(proveedorRecuperado);
     }
+
+    private static ProveedorResponse Mapear(Proveedores proveedor) => new()
+    {
+        Id_proveedor = proveedor.Id_proveedor,
+        Nombre = proveedor.Nombre,
+        Ruc = proveedor.Ruc,
+        Telefono = proveedor.Telefono,
+        Direccion = proveedor.Direccion,
+        Correo = proveedor.Correo,
+        Estado = proveedor.Estado
+    };
 }

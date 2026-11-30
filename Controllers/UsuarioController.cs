@@ -7,7 +7,7 @@ using AbarrotesHogar.Services.Interfaces;
 namespace AbarrotesHogar.Controllers;
 [Route("api/[controller]")]
 [ApiController]
-[Authorize(Roles = "Administrador")]
+[Authorize(Policy = "Administrador")]
 public class UsuariosController : ControllerBase
 {
     private readonly IServicesUsuarios _servicesUsuarios;

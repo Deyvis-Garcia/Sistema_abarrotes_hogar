@@ -5,9 +5,9 @@ public interface IRepositoryProveedores
 {
     void CrearProveedor(Proveedores proveedores);
     Proveedores? BuscarProveedorPorId(int id);
-    List<Proveedores> ListarTodosProvedores();
-    List<Proveedores> ListarTodosProvedoresEliminados();
+    List<Proveedores> ListarTodosProveedores();
+    List<Proveedores> ListarTodosProveedoresEliminados();
     Task<Proveedores> ActualizarProveedoresAsync(Proveedores proveedores);
-    bool EliminarProveedorePorId(int id);
+    bool EliminarProveedorPorId(int id);
     bool RecuperarProveedorPorId(int id);
 }

@@ -7,5 +7,5 @@ public interface IServicesDetalleCompra
     DetalleCompraResponse? BuscarDetalleCompraPorId(int id);
     List<DetalleCompraResponse> ListarDetalleCompra();
     Task<DetalleCompraResponse> ActualizarDetalleCompraAsync(int id,DetalleCompraRequest detalleCompraRequest);
-    bool EliminarDetalleComopraPorId(int id);
+    bool EliminarDetalleCompraPorId(int id);
 }

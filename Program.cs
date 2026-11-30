@@ -66,7 +66,11 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         };
     });
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(options =>
+{
+    options.AddPolicy("Administrador", policy => policy.RequireRole("Administrador"));
+    options.AddPolicy("AdministradorOVendedor", policy => policy.RequireRole("Administrador", "Vendedor"));
+});
 
 // Add services to the container.
 builder.Services.AddControllers();

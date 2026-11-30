@@ -1,10 +1,10 @@
 {
   "info": {
-    "_postman_id": "0b1f0f1e-0114-4adb-80f5-15d8aaadca51",
+    "_postman_id": "b2197d8a-1b23-4fdf-900a-8bd748983d9f",
     "name": "AbarrotesHogar",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "56565899",
-    "_collection_link": "https://go.postman.co/collection/56565899-0b1f0f1e-0114-4adb-80f5-15d8aaadca51?source=collection_link"
+    "_collection_link": "https://go.postman.co/collection/56565899-b2197d8a-1b23-4fdf-900a-8bd748983d9f?source=collection_link"
   },
   "item": [
     {
@@ -13,17 +13,18 @@
         {
           "name": "Listar Todos",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_02bf}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/compras",
               "protocol": "http",
@@ -143,15 +144,6 @@
             },
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/compras?pagina=2&tamano=10",
               "protocol": "http",
@@ -187,15 +179,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/detalleCompra",
               "protocol": "http",
@@ -310,15 +293,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/detalleVenta",
               "protocol": "http",
@@ -433,15 +407,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "text"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/inventarioLotes",
               "protocol": "http",
@@ -556,15 +521,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/Productos",
               "protocol": "http",
@@ -674,15 +630,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/Productos/eliminados",
               "protocol": "http",
@@ -704,15 +651,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/Productos/2",
               "protocol": "http",
@@ -775,15 +713,6 @@
             },
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/Productos?pagina=1&tamano=50",
               "protocol": "http",
@@ -819,15 +748,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/proveedor",
               "protocol": "http",
@@ -942,15 +862,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/proveedor/eliminados",
               "protocol": "http",
@@ -972,15 +883,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/proveedor/2",
               "protocol": "http",
@@ -1036,17 +938,18 @@
         {
           "name": "ListarTodos",
           "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{json_web_token_0adz}}",
+                  "type": "string"
+                }
+              ]
+            },
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/usuarios",
               "protocol": "http",
@@ -1136,15 +1039,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/usuarios/eliminados",
               "protocol": "http",
@@ -1166,15 +1060,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/usuarios/3",
               "protocol": "http",
@@ -1262,15 +1147,6 @@
           "request": {
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/ventas",
               "protocol": "http",
@@ -1390,15 +1266,6 @@
             },
             "method": "GET",
             "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
             "url": {
               "raw": "http://localhost:5056/api/ventas?pagina=2&tamano=5",
               "protocol": "http",
@@ -1525,22 +1392,30 @@
   "variable": [
     {
       "key": "json_web_token_157l",
-      "secret": true
+      "value": ""
     },
     {
       "key": "json_web_token_0w1t",
-      "secret": true
+      "value": ""
     },
     {
       "key": "json_web_token_13ww",
-      "secret": true
+      "value": ""
     },
     {
       "key": "json_web_token_1dn9",
-      "secret": true
+      "value": ""
     },
     {
       "key": "json_web_token_0bi1",
+      "value": ""
+    },
+    {
+      "key": "json_web_token_0adz",
+      "secret": true
+    },
+    {
+      "key": "json_web_token_02bf",
       "secret": true
     }
   ]

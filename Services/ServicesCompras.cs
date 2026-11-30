@@ -31,43 +31,18 @@ public class ServicesCompras : IServicesCompras
             Observaciones = comprasRequest.Observaciones
         };
         _repositoryCompras.CrearCompra(nuevaCompra);
-        ComprasResponse response = new ComprasResponse
-        {
-            Id_compra = nuevaCompra.Id_compra,
-            Id_proveedor = nuevaCompra.Id_proveedor,
-            Id_usuario = nuevaCompra.Id_usuario,
-            Fecha_compra = nuevaCompra.Fecha_compra,
-            Total = nuevaCompra.Total,
-            Observaciones = nuevaCompra.Observaciones
-        };
-        return response;
+        return Mapear(nuevaCompra);
     }
     public ComprasResponse?  BuscarCompraPorId(int id)
     {
         Compras? compra = _repositoryCompras.BuscarCompraPorId(id);
         if(compra == null){throw new RecursoNoEncontradoException($"No se encontro la compra con el ID: {id}");};
-        return new ComprasResponse
-        {
-            Id_compra = compra.Id_compra,
-            Id_proveedor = compra.Id_proveedor,
-            Id_usuario = compra.Id_usuario,
-            Fecha_compra = compra.Fecha_compra,
-            Total = compra.Total,
-            Observaciones = compra.Observaciones
-        };
+        return Mapear(compra);
     }
     public async Task<ResultadoPaginado<ComprasResponse>> ListarTodosCompras(int pagina, int tamano)
     {
         var (compras, total) = await _repositoryCompras.ListarTodosAsync(pagina, tamano);
-        List<ComprasResponse> datos = compras.Select(c => new ComprasResponse
-        {
-            Id_compra = c.Id_compra,
-            Id_proveedor = c.Id_proveedor,
-            Id_usuario = c.Id_usuario,
-            Fecha_compra = c.Fecha_compra,
-            Total = c.Total,
-            Observaciones = c.Observaciones
-        }).ToList();
+        List<ComprasResponse> datos = compras.Select(Mapear).ToList();
 
         return new ResultadoPaginado<ComprasResponse>(datos, total, pagina, tamano);
     }
@@ -89,15 +64,7 @@ public class ServicesCompras : IServicesCompras
         
         await _repositoryCompras.ActualizarComprasAsync(compraExistente);
 
-        return new ComprasResponse
-        {
-            Id_compra = compraExistente.Id_compra,
-            Id_proveedor = compraExistente.Id_proveedor,
-            Id_usuario = compraExistente.Id_usuario,
-            Fecha_compra = compraExistente.Fecha_compra,
-            Total = compraExistente.Total,
-            Observaciones = compraExistente.Observaciones
-        };
+        return Mapear(compraExistente);
     }
     public bool EliminarCompraPorId(int id)
     {
@@ -121,4 +88,14 @@ public class ServicesCompras : IServicesCompras
             throw new RecursoNoEncontradoException($"No se encontro el usuario con el ID: {idUsuario}");
         }
     }
+
+    private static ComprasResponse Mapear(Compras compra) => new()
+    {
+        Id_compra = compra.Id_compra,
+        Id_proveedor = compra.Id_proveedor,
+        Id_usuario = compra.Id_usuario,
+        Fecha_compra = compra.Fecha_compra,
+        Total = compra.Total,
+        Observaciones = compra.Observaciones
+    };
 }
